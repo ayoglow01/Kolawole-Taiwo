@@ -96,10 +96,10 @@ export function Contact() {
                 <Button
                   href={whatsappHref(contact.whatsappNumber)}
                   external
-                  variant="onDarkPrimary"
+                  variant="onDarkOutline"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Message on WhatsApp
+                  WhatsApp
                 </Button>
               ) : null}
               {contact.cvDownload ? (

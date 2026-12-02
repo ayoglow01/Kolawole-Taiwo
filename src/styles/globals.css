@@ -1,56 +1,82 @@
+
 @import "tailwindcss";
 
 /* ============================================================
-   DESIGN TOKENS — all colors, fonts and shadows are defined
-   here once. Components use semantic token classes only
-   (e.g. text-navy, bg-canvas, shadow-card).
+   KTO DARK DESIGN SYSTEM
+   Premium navy surfaces, light typography, teal and gold accents.
    ============================================================ */
+
 @theme {
   /* Brand */
   --color-navy: #14263d;
-  --color-navy-deep: #0e1b2c;
-  --color-navy-soft: #22384f;
-  --color-teal: #0c6765;
-  --color-teal-hover: #0a5856;
-  --color-teal-tint: #e8f1f0;
-  --color-gold: #c5a46d;
-  --color-gold-soft: #e5d5b8;
-  --color-gold-tint: #f5efe4;
+  --color-navy-deep: #081321;
+  --color-navy-soft: #1c3048;
 
-  /* Neutrals */
-  --color-canvas: #f8f9f7;
-  --color-surface: #ffffff;
-  --color-ink: #1f2933;
-  --color-muted: #596675;
-  --color-line: #e3e8eb;
-  --color-line-soft: #eef1f3;
+  --color-teal: #147a75;
+  --color-teal-hover: #0d6965;
+  --color-teal-tint: #173633;
+
+  --color-gold: #d4b477;
+  --color-gold-soft: #ead9b7;
+  --color-gold-tint: #302a20;
+
+  /* Dark neutrals */
+  --color-canvas: #0a1220;
+  --color-surface: #111d2d;
+  --color-ink: #e8edf4;
+  --color-muted: #a6b3c2;
+  --color-line: #29384a;
+  --color-line-soft: #1e2c3d;
 
   /* On-dark text */
-  --color-mist: #b9c4cf;
-  --color-fog: #d7dee5;
+  --color-mist: #aebdcd;
+  --color-fog: #edf2f7;
 
   /* Typography */
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
   --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* Elevation — restrained, layered shadows */
-  --shadow-card: 0 1px 2px rgb(20 38 61 / 0.05),
-    0 10px 28px -16px rgb(20 38 61 / 0.16);
-  --shadow-lift: 0 2px 4px rgb(20 38 61 / 0.06),
-    0 18px 40px -18px rgb(20 38 61 / 0.24);
-  --shadow-frame: 0 2px 6px rgb(20 38 61 / 0.08),
-    0 30px 60px -24px rgb(20 38 61 / 0.35);
+  /* Dark elevation */
+  --shadow-card:
+    0 2px 4px rgb(0 0 0 / 0.18),
+    0 10px 28px -16px rgb(0 0 0 / 0.45);
+
+  --shadow-lift:
+    0 3px 8px rgb(0 0 0 / 0.22),
+    0 18px 40px -18px rgb(0 0 0 / 0.55);
+
+  --shadow-frame:
+    0 2px 8px rgb(0 0 0 / 0.3),
+    0 30px 60px -24px rgb(0 0 0 / 0.65);
+}
+
+/* ============================================================
+   THEME COMPATIBILITY
+   Keep existing component classes working in dark mode.
+   ============================================================ */
+
+/* Navy remains a dark brand colour for backgrounds.
+   Its text utility becomes light for dark surfaces. */
+.text-navy {
+  color: var(--color-fog);
+}
+
+/* Improve teal text contrast on dark backgrounds. */
+.text-teal {
+  color: #58c6ba;
 }
 
 /* ============================================================
    BASE
    ============================================================ */
+
 html {
   scroll-behavior: smooth;
-  /* Offset anchor targets so the sticky header never covers them */
   scroll-padding-top: 6.5rem;
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,18 +107,18 @@ p {
 }
 
 ::selection {
-  background-color: var(--color-navy);
+  background-color: var(--color-teal);
   color: #ffffff;
 }
 
-/* Visible, consistent keyboard focus across the whole site */
+/* Keyboard focus */
 :focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 2px solid #58c6ba;
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-/* Focus ring that reads well on dark navy surfaces */
+/* Focus ring on dark surfaces */
 .on-dark :focus-visible,
 .on-dark:focus-visible {
   outline-color: var(--color-gold);
@@ -100,10 +126,8 @@ p {
 
 /* ============================================================
    REVEAL-ON-SCROLL
-   Opt-in via the <Reveal /> component. The `js` class is added
-   by main.tsx, so with JavaScript disabled (or IntersectionObserver
-   missing) all content stays fully visible.
    ============================================================ */
+
 .js .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -124,7 +148,7 @@ p {
   }
 }
 
-/* Print: entrance animations must never hide content on paper */
+/* Print */
 @media print {
   .js .reveal {
     opacity: 1 !important;
@@ -134,13 +158,13 @@ p {
 }
 
 /* ============================================================
-   SIGNATURE MOTIF — a precise editorial hairline used behind
-   the hero and dark sections.
+   SIGNATURE MOTIFS
    ============================================================ */
+
 .hairline-grid {
   background-image: linear-gradient(
     to right,
-    rgb(20 38 61 / 0.045) 1px,
+    rgb(255 255 255 / 0.035) 1px,
     transparent 1px
   );
   background-size: 25% 100%;
@@ -155,7 +179,10 @@ p {
   background-size: 25% 100%;
 }
 
-/* Native <details> marker removed in favour of a custom chevron */
+/* ============================================================
+   NATIVE DETAILS
+   ============================================================ */
+
 summary::-webkit-details-marker {
   display: none;
 }
@@ -165,8 +192,9 @@ summary {
 }
 
 /* ============================================================
-   MOBILE MENU — small, calm entrance transition.
+   MOBILE MENU
    ============================================================ */
+
 @keyframes menu-in {
   from {
     opacity: 0;
